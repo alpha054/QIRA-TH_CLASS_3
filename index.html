@@ -1,379 +1,193 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ml">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سورة القمر | 7–15</title>
-
+<title>Surah Al-Qamar | 28–49</title>
 <style>
-:root {
-  --navy:#071b36;
-  --gold:#e5bd66;
-  --cream:#fff8e8;
-  --ink:#15243a;
-}
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:radial-gradient(ellipse at top,#193a60,var(--navy) 65%);
-  color:white;
-  font-family:Arial,"Noto Naskh Arabic","Amiri",serif;
-  min-height:100vh;
-}
-
-header {
-  text-align:center;
-  padding:24px 14px 16px;
-  border-bottom:1px solid #cba85c66;
-}
-
-h1 {
-  margin:0;
-  color:var(--gold);
-  font-size:clamp(28px,4vw,48px);
-}
-
-.range {
-  font-size:clamp(17px,2vw,24px);
-  margin:6px 0 10px;
-}
-
-.madrasa {
-  font-family:Arial,sans-serif;
-  color:#f4dfad;
-  letter-spacing:.06em;
-  font-size:clamp(13px,1.6vw,20px);
-}
-
-nav {
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  padding:16px;
-  flex-wrap:wrap;
-}
-
-.tab,.control {
-  border:1px solid var(--gold);
-  background:#102b4d;
-  color:#fff3d0;
-  border-radius:12px;
-  padding:12px 22px;
-  font-size:17px;
-  cursor:pointer;
-}
-
-.tab.active {
-  background:var(--gold);
-  color:#071b36;
-  font-weight:bold;
-}
-
-.panel {
-  display:none;
-  padding:0 16px 28px;
-  max-width:1500px;
-  margin:auto;
-}
-
-.panel.active { display:block; }
-
-.ayah {
-  background:var(--cream);
-  color:var(--ink);
-  border:2px solid #d6b76d;
-  border-radius:16px;
-  margin:12px 0;
-  padding:clamp(18px,3vw,34px);
-  font-size:clamp(27px,3.2vw,48px);
-  line-height:2;
-  text-align:center;
-  cursor:pointer;
-  box-shadow:0 5px 15px #0003;
-  transition:.15s;
-}
-
-.ayah.playing {
-  outline:4px solid #e5bd66;
-  background:#fff0c9;
-}
-
-.num {
-  display:inline-block;
-  color:#9b7025;
-  font-size:.65em;
-  margin-inline:10px;
-}
-
-.controls {
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin:4px 0 16px;
-}
-
-.hint {
-  text-align:center;
-  color:#e7d8b4;
-  font:15px Arial,sans-serif;
-  margin:0 0 14px;
-}
-
-.tajweed-card {
-  background:#fff8e8;
-  color:#15243a;
-  border:1px solid #d6b76d;
-  border-radius:14px;
-  padding:18px 22px;
-  margin:12px 0;
-  font:18px/1.8 Arial,sans-serif;
-}
-
-.tajweed-card h3 {
-  color:#8a611c;
-  margin:0 0 8px;
-}
-
-.arabic-example {
-  font-family:Arial,"Noto Naskh Arabic",serif;
-  font-size:30px;
-  text-align:right;
-  direction:rtl;
-  margin:8px 0;
-}
-
-.small {
-  font-size:14px;
-  color:#d9c89f;
-  text-align:center;
-  font-family:Arial,sans-serif;
-}
+:root{--navy:#071b3a;--gold:#d6ad55;--cream:#fff9e9;--ink:#17243b}
+*{box-sizing:border-box}
+body{margin:0;background:#07152d;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px 12px;background:linear-gradient(135deg,#071b3a,#173d68);border-bottom:2px solid var(--gold)}
+header h1{font-family:serif;color:#f3d58a;font-size:32px;margin:4px}
+header .range{color:#fff;font-size:17px;margin:8px}
+header .madrasa{color:#e7d7ad;font-size:13px;letter-spacing:1px}
+nav{display:flex;justify-content:center;gap:10px;padding:14px}
+nav button,.control button{border:1px solid var(--gold);background:#102c50;color:#f4d68c;padding:11px 20px;border-radius:9px;font-size:15px;cursor:pointer}
+nav button.active{background:var(--gold);color:#071b3a;font-weight:bold}
+.control{display:flex;justify-content:center;gap:12px;padding:8px;flex-wrap:wrap}
+.control button{min-width:105px}
+#recitation,#tajweed{max-width:950px;margin:auto;padding:10px}
+.ayah{background:var(--cream);color:var(--ink);border-radius:12px;margin:13px 0;padding:19px 17px;box-shadow:0 4px 12px #0005;cursor:pointer;border:2px solid transparent;transition:.2s}
+.ayah.playing{border-color:#e1b64f;background:#fff1c9}
+.arabic{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-size:30px;line-height:2.1;text-align:right;direction:rtl}
+.number{display:inline-flex;align-items:center;justify-content:center;border:1px solid #bd9140;border-radius:50%;width:31px;height:31px;font-size:15px;color:#8a6426;margin-left:9px}
+.hint{text-align:center;color:#c8d5e8;font-size:13px;padding:12px}
+#tajweed{display:none}
+.rule{background:#fff9e9;color:#18263c;border-left:5px solid #d6ad55;border-radius:10px;padding:15px;margin:12px 0}
+.rule h3{color:#8b6422;margin:0 0 8px}
+.example{font-family:serif;font-size:25px;text-align:right;direction:rtl;line-height:1.9}
+footer{text-align:center;color:#d9c58e;padding:25px;font-size:12px}
+@media(max-width:600px){header h1{font-size:27px}.arabic{font-size:27px}.ayah{padding:14px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <h1>سورة القمر</h1>
-  <div class="range">الآيات ٧ – ١٥</div>
-  <div class="madrasa">
-    HIMAYATHUL ISLAM MADRASA - NADUVATHUR
-  </div>
+<h1>سورة القمر</h1>
+<div class="range">الآيات ٢٨ – ٤٩</div>
+<div class="madrasa">HIMAYATHUL ISLAM MADRASA - NADUVATHUR</div>
 </header>
 
 <nav>
-  <button class="tab active" data-tab="recitation">التلاوة</button>
-  <button class="tab" data-tab="tajweed">أحكام التجويد</button>
+<button id="recTab" class="active" onclick="showTab('recitation')">Recitation</button>
+<button id="tajTab" onclick="showTab('tajweed')">Tajweed</button>
 </nav>
 
-<section id="recitation" class="panel active">
+<div class="control">
+<button onclick="stopAudio()">■ Stop</button>
+<button onclick="toggleFullscreen()">⛶ Fullscreen</button>
+</div>
 
-  <div class="controls">
-    <button class="control" id="stop">إيقاف</button>
-    <button class="control" id="fullscreen">ملء الشاشة</button>
-  </div>
+<div class="hint">ആയത്തിൽ സ്പർശിച്ചാൽ ഓഡിയോ ആരംഭിക്കും. വീണ്ടും സ്പർശിച്ചാൽ Pause / Resume ചെയ്യാം.</div>
 
-  <p class="hint">
-    اضغط على الآية لبدء التلاوة منها.
-    اضغط الآية نفسها للإيقاف المؤقت أو الاستئناف.
-  </p>
+<section id="recitation"></section>
 
-  <div id="ayahs"></div>
+<section id="tajweed">
+<div class="rule">
+<h3>غُنَّة — ഗുന്നത്ത്</h3>
+<p>നൂൻ മുശദ്ദദ, മീം മുശദ്ദദ എന്നിവയിൽ ഗുന്നത്ത് ചെയ്യണം.</p>
+<div class="example">إِنَّا أَرْسَلْنَا</div>
+<div class="example">ثُمَّ</div>
+</div>
+
+<div class="rule">
+<h3>إِدْغَام بِغُنَّة — ഇദ്ഗാം ബിഗുന്ന</h3>
+<p>തൻവീൻ അല്ലെങ്കിൽ നൂൻ സാകിനയ്ക്ക് ശേഷം ي ن م و വരുമ്പോൾ.</p>
+<div class="example">شِرْبٍ مُّحْتَضَرٌ</div>
+<div class="example">عَذَابٌ مُّسْتَقِرٌّ</div>
+</div>
+
+<div class="rule">
+<h3>إِخْفَاء — ഇഖ്ഫാ</h3>
+<p>നൂൻ സാകിനയോ തൻവീനോ ഇഖ്ഫാ അക്ഷരത്തിന് മുമ്പിൽ വരുമ്പോൾ.</p>
+<div class="example">مَن شَكَرَ</div>
+<div class="example">مِن قَبْلُ</div>
+</div>
+
+<div class="rule">
+<h3>إِظْهَار — ഇദ്ഹാർ</h3>
+<p>നൂൻ സാകിനയ്ക്ക് ശേഷം തൊണ്ടയിൽനിന്നുള്ള ഇദ്ഹാർ അക്ഷരങ്ങൾ വരുമ്പോൾ.</p>
+<div class="example">مِنْ عِندِنَا</div>
+</div>
+
+<div class="rule">
+<h3>إِقْلَاب — ഇഖ്‌ലാബ്</h3>
+<p>നൂൻ സാകിനയോ തൻവീനോ ب എന്ന അക്ഷരത്തിന് മുമ്പിൽ വരുമ്പോൾ.</p>
+<div class="example">أَنذَرَهُم</div>
+</div>
+
+<div class="rule">
+<h3>مَدّ طَبِيعِي — മദ്ദ് ത്വബീഈ</h3>
+<p>സാധാരണ രണ്ട് ഹറകത്ത് നീട്ടിവായിക്കേണ്ട മദ്ദ്.</p>
+<div class="example">الْمَاءَ</div>
+<div class="example">الْقُرْآنَ</div>
+</div>
+
+<div class="rule">
+<h3>قَلْقَلَة — ഖൽഖല</h3>
+<p>ق ط ب ج د എന്നീ അക്ഷരങ്ങൾ സാകിനാകുമ്പോൾ ശബ്ദം പ്രതിധ്വനിപ്പിക്കുക.</p>
+<div class="example">فَكَانُوا</div>
+</div>
 </section>
 
-<section id="tajweed" class="panel">
-
-  <div class="tajweed-card">
-    <h3>إدغام بغنة</h3>
-    <div class="arabic-example">
-      جَرَادٌ مُّنتَشِرٌ (٧)
-      <br>
-      مِن مُّدَّكِرٍ (١٥)
-    </div>
-    جاء بعد التنوين أو النون الساكنة حرف الميم،
-    فيكون الإدغام بغنة.
-  </div>
-
-  <div class="tajweed-card">
-    <h3>إدغام بغير غنة</h3>
-    <div class="arabic-example">
-      جَزَاءً لِّمَن (١٤)
-    </div>
-    جاء بعد التنوين حرف اللام،
-    فيكون الإدغام بغير غنة.
-  </div>
-
-  <div class="tajweed-card">
-    <h3>إخفاء حقيقي</h3>
-    <div class="arabic-example">
-      آيَةً فَهَلْ (١٥)
-    </div>
-    جاء بعد التنوين حرف الفاء،
-    فيكون الإخفاء الحقيقي مع الغنة.
-  </div>
-
-  <div class="tajweed-card">
-    <h3>إظهار حلقي</h3>
-    <div class="arabic-example">
-      مَاءٍ مُّنْهَمِرٍ (١١)
-    </div>
-    يرجى الانتباه إلى أن هذا المثال ليس إظهاراً؛
-    لأن التنوين بعده الميم، وحكمه الإدغام بغنة.
-    ومن أمثلة الإظهار في المقطع:
-    <div class="arabic-example">مُنْهَمِرٍ (١١)</div>
-    النون الساكنة جاء بعدها حرف الهاء،
-    فيكون الإظهار الحلقي.
-  </div>
-
-  <div class="tajweed-card">
-    <h3>غُنّة — النون المشددة</h3>
-    <div class="arabic-example">
-      أَنَّهُمْ (٨)
-      <br>
-      إِنَّا (١١)
-    </div>
-    تُؤدّى الغنة في النون المشددة بمقدار حركتين.
-  </div>
-
-  <div class="tajweed-card">
-    <h3>مد واجب متصل</h3>
-    <div class="arabic-example">
-      بِمَاءٍ (١١)
-      <br>
-      الْمَاءُ (١٢)
-    </div>
-    جاء حرف المد وبعده الهمز في الكلمة نفسها.
-  </div>
-
-  <div class="tajweed-card">
-    <h3>مد طبيعي</h3>
-    <div class="arabic-example">
-      خُشَّعًا (٧)
-      <br>
-      إِلَى (٨)
-      <br>
-      فَتَحْنَا (١١)
-    </div>
-    يمد حرف المد حركتين عند عدم وجود همز أو سكون بعده.
-  </div>
-
-  <p class="small">
-    الأمثلة من الآيات ٧–١٥، برواية حفص عن عاصم.
-  </p>
-</section>
+<footer>AL-QAMAR • AYAH 28–49</footer>
 
 <script>
 const verses = [
-[7,'خُشَّعًا أَبْصَٰرُهُمْ يَخْرُجُونَ مِنَ ٱلْأَجْدَاثِ كَأَنَّهُمْ جَرَادٌ مُّنتَشِرٌ ۝'],
-
-[8,'مُّهْطِعِينَ إِلَى ٱلدَّاعِ ۖ يَقُولُ ٱلْكَٰفِرُونَ هَٰذَا يَوْمٌ عَسِرٌ ۝'],
-
-[9,'كَذَّبَتْ قَبْلَهُمْ قَوْمُ نُوحٍ فَكَذَّبُوا۟ عَبْدَنَا وَقَالُوا۟ مَجْنُونٌ وَٱزْدُجِرَ ۝'],
-
-[10,'فَدَعَا رَبَّهُۥٓ أَنِّى مَغْلُوبٌ فَٱنتَصِرْ ۝'],
-
-[11,'فَفَتَحْنَآ أَبْوَٰبَ ٱلسَّمَآءِ بِمَآءٍ مُّنْهَمِرٍ ۝'],
-
-[12,'وَفَجَّرْنَا ٱلْأَرْضَ عُيُونًا فَٱلْتَقَى ٱلْمَآءُ عَلَىٰٓ أَمْرٍ قَدْ قُدِرَ ۝'],
-
-[13,'وَحَمَلْنَٰهُ عَلَىٰ ذَاتِ أَلْوَٰحٍ وَدُسُرٍ ۝'],
-
-[14,'تَجْرِى بِأَعْيُنِنَا جَزَآءً لِّمَن كَانَ كُفِرَ ۝'],
-
-[15,'وَلَقَد تَّرَكْنَٰهَآ ءَايَةً فَهَلْ مِن مُّدَّكِرٍ ۝']
+[28,"وَنَبِّئْهُمْ أَنَّ الْمَاءَ قِسْمَةٌ بَيْنَهُمْ كُلُّ شِرْبٍ مُّحْتَضَرٌ"],
+[29,"فَنَادَوْا صَاحِبَهُمْ فَتَعَاطَىٰ فَعَقَرَ"],
+[30,"فَكَيْفَ كَانَ عَذَابِي وَنُذُرِ"],
+[31,"إِنَّا أَرْسَلْنَا عَلَيْهِمْ صَيْحَةً وَاحِدَةً فَكَانُوا كَهَشِيمِ الْمُحْتَظِرِ"],
+[32,"وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ"],
+[33,"كَذَّبَتْ قَوْمُ لُوطٍ بِالنُّذُرِ"],
+[34,"إِنَّا أَرْسَلْنَا عَلَيْهِمْ حَاصِبًا إِلَّا آلَ لُوطٍ نَّجَّيْنَاهُم بِسَحَرٍ"],
+[35,"نِعْمَةً مِّنْ عِندِنَا كَذَٰلِكَ نَجْزِي مَن شَكَرَ"],
+[36,"وَلَقَدْ أَنذَرَهُم بَطْشَتَنَا فَتَمَارَوْا بِالنُّذُرِ"],
+[37,"وَلَقَدْ رَاوَدُوهُ عَن ضَيْفِهِ فَطَمَسْنَا أَعْيُنَهُمْ فَذُوقُوا عَذَابِي وَنُذُرِ"],
+[38,"وَلَقَدْ صَبَّحَهُم بُكْرَةً عَذَابٌ مُّسْتَقِرٌّ"],
+[39,"فَذُوقُوا عَذَابِي وَنُذُرِ"],
+[40,"وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ"],
+[41,"وَلَقَدْ جَاءَ آلَ فِرْعَوْنَ النُّذُرُ"],
+[42,"كَذَّبُوا بِآيَاتِنَا كُلِّهَا فَأَخَذْنَاهُمْ أَخْذَ عَزِيزٍ مُّقْتَدِرٍ"],
+[43,"أَكُفَّارُكُمْ خَيْرٌ مِّنْ أُولَٰئِكُمْ أَمْ لَكُم بَرَاءَةٌ فِي الزُّبُرِ"],
+[44,"أَمْ يَقُولُونَ نَحْنُ جَمِيعٌ مُّنتَصِرٌ"],
+[45,"سَيُهْزَمُ الْجَمْعُ وَيُوَلُّونَ الدُّبُرَ"],
+[46,"بَلِ السَّاعَةُ مَوْعِدُهُمْ وَالسَّاعَةُ أَدْهَىٰ وَأَمَرُّ"],
+[47,"إِنَّ الْمُجْرِمِينَ فِي ضَلَالٍ وَسُعُرٍ"],
+[48,"يَوْمَ يُسْحَبُونَ فِي النَّارِ عَلَىٰ وُجُوهِهِمْ ذُوقُوا مَسَّ سَقَرَ"],
+[49,"إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ"]
 ];
 
-const box = document.getElementById('ayahs');
-let current = -1;
+const container = document.getElementById("recitation");
+verses.forEach(([n, text]) => {
+ const card = document.createElement("div");
+ card.className = "ayah";
+ card.dataset.ayah = n;
+ card.innerHTML = `<div class="arabic">${text}<span class="number">${n}</span></div>`;
+ card.addEventListener("click",()=>playAyah(n));
+ container.appendChild(card);
+});
+
 let audio = new Audio();
-audio.preload = 'none';
+let currentAyah = null;
+let paused = false;
 
-verses.forEach(([n,t],i) => {
-  const el = document.createElement('div');
-  el.className = 'ayah';
-  el.dataset.index = i;
-  el.innerHTML = `${t} <span class="num">۞ ${n}</span>`;
-
-  el.addEventListener('click', () => {
-    if (current === i && !audio.paused) {
-      audio.pause();
-      return;
-    }
-
-    if (current === i && audio.paused) {
-      audio.play().catch(()=>{});
-      return;
-    }
-
-    play(i);
-  });
-
-  box.appendChild(el);
-});
-
-function mark() {
-  document.querySelectorAll('.ayah').forEach((e,i) => {
-    e.classList.toggle(
-      'playing',
-      i === current && !audio.paused
-    );
-  });
+function markPlaying(n){
+ document.querySelectorAll(".ayah").forEach(el=>{
+  el.classList.toggle("playing",Number(el.dataset.ayah)===n);
+ });
 }
-
-function play(i) {
-  current = i;
-  audio.pause();
-
-  audio.src =
-    `https://everyayah.com/data/Alafasy_128kbps/054${String(verses[i][0]).padStart(3,'0')}.mp3`;
-
-  audio.load();
-  audio.play().catch(()=>{});
-  mark();
+function playAyah(n){
+ if(currentAyah===n){
+  if(audio.paused){audio.play();paused=false;}
+  else{audio.pause();paused=true;}
+  return;
+ }
+ currentAyah=n;
+ paused=false;
+ markPlaying(n);
+ audio.src=`https://everyayah.com/data/Alafasy_128kbps/054${String(n).padStart(3,"0")}.mp3`;
+ audio.play().catch(()=>{});
 }
-
-audio.addEventListener('ended', () => {
-  if (current < verses.length - 1) {
-    play(current + 1);
-  } else {
-    current = -1;
-    mark();
-  }
+audio.addEventListener("ended",()=>{
+ if(currentAyah!==null && currentAyah<49){
+  playAyah(currentAyah+1);
+ }else{
+  currentAyah=null;
+  markPlaying(-1);
+ }
 });
-
-audio.addEventListener('pause', mark);
-audio.addEventListener('play', mark);
-
-document.getElementById('stop').onclick = () => {
-  audio.pause();
-  audio.currentTime = 0;
-  current = -1;
-  mark();
-};
-
-document.getElementById('fullscreen').onclick = () => {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen?.();
-  } else {
-    document.exitFullscreen?.();
-  }
-};
-
-document.querySelectorAll('.tab').forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll('.tab').forEach(x =>
-      x.classList.toggle('active', x === b)
-    );
-
-    document.querySelectorAll('.panel').forEach(p =>
-      p.classList.toggle('active', p.id === b.dataset.tab)
-    );
-  };
-});
+function stopAudio(){
+ audio.pause();
+ audio.currentTime=0;
+ currentAyah=null;
+ paused=false;
+ markPlaying(-1);
+}
+function showTab(tab){
+ document.getElementById("recitation").style.display=tab==="recitation"?"block":"none";
+ document.getElementById("tajweed").style.display=tab==="tajweed"?"block":"none";
+ document.getElementById("recTab").classList.toggle("active",tab==="recitation");
+ document.getElementById("tajTab").classList.toggle("active",tab==="tajweed");
+}
+function toggleFullscreen(){
+ if(!document.fullscreenElement){
+  document.documentElement.requestFullscreen?.();
+ }else{
+  document.exitFullscreen?.();
+ }
+}
 </script>
-
 </body>
 </html>
