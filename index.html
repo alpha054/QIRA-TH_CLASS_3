@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surah Az-Zukhruf 36–38</title>
+<title>Surah Az-Zukhruf 39–41</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#081b36;color:#17243a;font-family:Arial,sans-serif}
@@ -27,9 +27,10 @@ footer{text-align:center;color:#e7d6b1;padding:20px;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>سورة الزخرف</h1>
-<p>ആയത്തുകൾ 36 – 38</p>
+<p>ആയത്തുകൾ 39 – 41</p>
 <p>HIMAYATHUL ISLAM MADRASA - NADUVATHUR</p>
 </header>
 
@@ -51,42 +52,49 @@ footer{text-align:center;color:#e7d6b1;padding:20px;font-size:13px}
 
 <div class="rule">
 <strong>1. ഇദ്ഗാം ബിഗുന്ന (إدغام بغنة)</strong><br>
-وَمَن يَعْشُ – ആയത്ത് 36<br>
+وَلَن يَنفَعَكُمُ – ആയത്ത് 39<br>
 نْ ന് ശേഷം ي വന്നതിനാൽ ഇദ്ഗാം ബിഗുന്ന.
 </div>
 
 <div class="rule">
-<strong>2. ഇഖ്ഫാ (إخفاء)</strong><br>
-عَن ذِكْرِ – ആയത്ത് 36<br>
-نْ ന് ശേഷം ذ വന്നതിനാൽ ഇഖ്ഫാ.
+<strong>2. ഗുന്ന (غنة)</strong><br>
+الصُّمَّ – ആയത്ത് 40<br>
+മീം ശദ്ദയുള്ളതിനാൽ ഗുന്ന.
 </div>
 
 <div class="rule">
-<strong>3. ഇദ്ഗാം ബിലാ ഗുന്ന (إدغام بلا غنة)</strong><br>
-مِن رَّحْمَةِ – ആയത്ത് 36 ൽ ഇല്ല; ഈ ഉദാഹരണം ബാധകമല്ല.
+<strong>3. ഇദ്ഗാം ബിഗുന്ന (إدغام بغنة)</strong><br>
+ضَلَالٍ مُّبِينٍ – ആയത്ത് 40<br>
+തൻവീന് ശേഷം മീം വന്നതിനാൽ ഇദ്ഗാം ബിഗുന്ന.
 </div>
 
 <div class="rule">
-<strong>4. ഇഖ്ഫാ (إخفاء)</strong><br>
-مِن قَرِينٍ – ആയത്ത് 36<br>
-نْ ന് ശേഷം ق വന്നതിനാൽ ഇഖ്ഫാ.
+<strong>4. ഗുന്ന (غنة)</strong><br>
+فَإِمَّا – ആയത്ത് 41<br>
+മീം ശദ്ദയുള്ളതിനാൽ ഗുന്ന.
 </div>
 
+<div class="rule">
+<strong>5. ഇദ്ഗാം ശഫവി (إدغام شفوي)</strong><br>
+مِنْهُم مُّنتَقِمُونَ – ആയത്ത് 41<br>
+മീം സാകിനയ്ക്ക് ശേഷം മീം വന്നതിനാൽ ഇദ്ഗാം ശഫവി.
+</div>
 </main>
 
 <footer>HIMAYATHUL ISLAM MADRASA - NADUVATHUR</footer>
 <audio id="audio"></audio>
 
 <script>
-const START=36, END=38, SURAH="043";
+const START=39, END=41, SURAH="043";
 
 const data=[
-[36,"وَمَن يَعْشُ عَن ذِكْرِ الرَّحْمَٰنِ نُقَيِّضْ لَهُ شَيْطَانًا فَهُوَ لَهُ قَرِينٌ"],
-[37,"وَإِنَّهُمْ لَيَصُدُّونَهُمْ عَنِ السَّبِيلِ وَيَحْسَبُونَ أَنَّهُم مُّهْتَدُونَ"],
-[38,"حَتَّىٰ إِذَا جَاءَنَا قَالَ يَا لَيْتَ بَيْنِي وَبَيْنَكَ بُعْدَ الْمَشْرِقَيْنِ فَبِئْسَ الْقَرِينُ"]
+[39,"وَلَن يَنفَعَكُمُ الْيَوْمَ إِذ ظَّلَمْتُمْ أَنَّكُمْ فِي الْعَذَابِ مُشْتَرِكُونَ"],
+[40,"أَفَأَنتَ تُسْمِعُ الصُّمَّ أَوْ تَهْدِي الْعُمْيَ وَمَن كَانَ فِي ضَلَالٍ مُّبِينٍ"],
+[41,"فَإِمَّا نَذْهَبَنَّ بِكَ فَإِنَّا مِنْهُم مُّنتَقِمُونَ"]
 ];
 
 const container=document.getElementById("verses");
+
 data.forEach(([n,t])=>{
  const el=document.createElement("div");
  el.className="ayah";
@@ -106,6 +114,7 @@ function playAyah(n){
  audio.src=`https://everyayah.com/data/Alafasy_128kbps/${SURAH}${String(n).padStart(3,"0")}.mp3`;
  audio.play();
 }
+
 audio.addEventListener("ended",()=>{
  if(currentAyah<END) playAyah(currentAyah+1);
  else{
@@ -113,18 +122,21 @@ audio.addEventListener("ended",()=>{
   currentAyah=0;
  }
 });
+
 function stopAudio(){
  audio.pause();
  audio.currentTime=0;
  document.querySelectorAll(".ayah").forEach(e=>e.classList.remove("playing"));
  currentAyah=0;
 }
+
 function showTab(tab){
  document.getElementById("recitation").style.display=tab==="rec"?"block":"none";
  document.getElementById("tajweed").style.display=tab==="taj"?"block":"none";
  document.getElementById("recTab").classList.toggle("active",tab==="rec");
  document.getElementById("tajTab").classList.toggle("active",tab==="taj");
 }
+
 function toggleFullscreen(){
  if(!document.fullscreenElement) document.documentElement.requestFullscreen();
  else document.exitFullscreen();
