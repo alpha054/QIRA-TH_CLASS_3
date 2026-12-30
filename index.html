@@ -4,143 +4,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surah Az-Zukhruf 46–49</title>
+<title>Az-Zukhruf 46–49 | Quran Recitation</title>
 <style>
+:root{
+  --navy:#102b50;
+  --gold:#d5ad55;
+  --cream:#fffaf0;
+  --ink:#172b43;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#081b36;color:#17243a;font-family:Arial,sans-serif}
-header{background:#102d50;color:#f5d58b;text-align:center;padding:22px 12px}
-header h1{font-size:30px;margin:0 0 8px}
-header p{margin:5px;font-size:14px}
-.tabs{display:flex;justify-content:center;gap:10px;padding:15px}
-.tabs button,.controls button{border:0;border-radius:8px;padding:11px 18px;background:#d6ad5c;color:#10213a;font-weight:bold}
-.tabs button.active{background:#fff0c7}
-.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:5px 12px 16px}
-main{max-width:850px;margin:auto;padding:10px}
-.ayah{background:#fff8e8;border:1px solid #d8bd82;border-radius:12px;padding:18px;margin:14px 0;cursor:pointer;box-shadow:0 3px 8px #0002}
-.ayah.playing{border:3px solid #d6ad5c;background:#fff0c7}
-.arabic{font-family:"Traditional Arabic","Noto Naskh Arabic",serif;font-size:30px;line-height:2.1;text-align:right;direction:rtl}
-.number{display:inline-block;background:#17385e;color:#f5d58b;border-radius:50%;width:32px;height:32px;text-align:center;line-height:32px;font-size:15px;margin-left:8px}
-#tajweed{display:none;background:#fff8e8;border-radius:12px;padding:20px;line-height:1.9}
-.rule{border-bottom:1px solid #dfd0ae;padding:12px 0}
-.rule strong{color:#17385e}
-footer{text-align:center;color:#e7d6b1;padding:20px;font-size:13px}
+body{
+  margin:0;background:#f0eee7;color:var(--ink);
+  font-family:Arial,sans-serif;
+}
+header{
+  background:var(--navy);color:white;text-align:center;
+  padding:22px 12px;border-bottom:4px solid var(--gold);
+}
+header h1{margin:0;color:#f4d58a;font-size:30px}
+header p{margin:8px 0 0;font-size:13px;letter-spacing:.5px}
+.container{max-width:950px;margin:auto;padding:14px}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tabs button,.controls button{
+  border:0;border-radius:8px;padding:12px 18px;
+  background:var(--navy);color:white;font-size:15px;
+}
+.tabs button.active{background:var(--gold);color:#172b43}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.controls button{background:#183d65}
+.status{font-size:13px;color:#536579;margin:8px 2px}
+.ayah{
+  background:var(--cream);border:1px solid #e5d7b7;
+  border-radius:12px;padding:18px 16px;margin:12px 0;
+  box-shadow:0 2px 7px #0000000b;
+}
+.ayah-number{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--navy);color:#f6d88d;
+  width:32px;height:32px;border-radius:50%;font-size:14px;
+  margin-bottom:12px;
+}
+.arabic{
+  direction:rtl;text-align:right;font-size:29px;
+  line-height:2.1;color:#142d4b;
+  font-family:"Traditional Arabic","Amiri","Noto Naskh Arabic",serif;
+}
+.ayah.playing{border:2px solid var(--gold);background:#fff5d9}
+#tajweed{display:none}
+.rule{
+  background:white;border-left:4px solid var(--gold);
+  border-radius:8px;padding:13px;margin:10px 0;
+}
+.rule h3{margin:0 0 8px;color:var(--navy);font-size:17px}
+.rule p{margin:6px 0;line-height:1.7}
+.example{
+  direction:rtl;text-align:right;font-size:25px;
+  color:#183d65;line-height:1.9;
+}
+.note{font-size:13px;color:#59697b}
+footer{text-align:center;padding:20px;color:#667}
+@media(max-width:600px){
+ header h1{font-size:25px}
+ .arabic{font-size:25px}
+ .container{padding:10px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<h1>سورة الزخرف</h1>
-<p>ആയത്തുകൾ 46 – 49</p>
-<p>HIMAYATHUL ISLAM MADRASA - NADUVATHUR</p>
+  <h1>سُورَةُ الزُّخْرُفِ</h1>
+  <p>AZ-ZUKHRUF · AYAH 46–49</p>
+  <p>HIMAYATHUL ISLAM MADRASA - NADUVATHUR</p>
 </header>
 
-<div class="tabs">
-<button id="recTab" class="active" onclick="showTab('rec')">Recitation</button>
-<button id="tajTab" onclick="showTab('taj')">Tajweed</button>
+<div class="container">
+  <div class="tabs">
+    <button id="recTab" class="active" onclick="showTab('rec')">Recitation</button>
+    <button id="tajTab" onclick="showTab('taj')">Tajweed</button>
+  </div>
+
+  <section id="recitation">
+    <div class="controls">
+      <button onclick="stopAudio()">■ Stop</button>
+      <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
+    </div>
+    <div class="status" id="status">ആയത്ത് അമർത്തി പാരായണം ആരംഭിക്കുക.</div>
+    <div id="ayahList"></div>
+  </section>
+
+  <section id="tajweed">
+    <h2 style="color:#102b50">തജ്‌വീദ് നിയമങ്ങൾ – ആയത്ത് 46–49</h2>
+
+    <div class="rule">
+      <h3>1. മദ്ദ് വാജിബ് മുത്തസ്വിൽ</h3>
+      <p>ഒരേ വാക്കിൽ മദ്ദ് അക്ഷരത്തിന് ശേഷം ഹംസ വന്നാൽ. ഹഫ്സ് രിവായത്തിൽ സാധാരണ 4 അല്ലെങ്കിൽ 5 ഹറകത്ത് നീട്ടിവായിക്കുന്നു.</p>
+      <div class="example">جَآءَهُم</div>
+      <p class="note">ആയത്ത് 47.</p>
+    </div>
+
+    <div class="rule">
+      <h3>2. മദ്ദ് ജാഇസ് മുന്ഫസ്വിൽ</h3>
+      <p>ഒരു വാക്കിന്റെ അവസാനം മദ്ദ് അക്ഷരവും അടുത്ത വാക്കിന്റെ തുടക്കത്തിൽ ഹംസയും വന്നാൽ. ഹഫ്സ് രീതിയിൽ 4 അല്ലെങ്കിൽ 5 ഹറകത്ത് നീട്ടിവായിക്കാം.</p>
+      <div class="example">بِـَٔايَـٰتِنَآ إِلَىٰ</div>
+      <p class="note">ആയത്ത് 46. بِـَٔايَـٰتِنَآ إِذَا – ആയത്ത് 47. يَـٰٓأَيُّهُ – ആയത്ത് 49.</p>
+    </div>
+
+    <div class="rule">
+      <h3>3. മദ്ദ് ത്വബീഈ</h3>
+      <p>മദ്ദ് അക്ഷരത്തിന് ശേഷം ഹംസയോ സുകൂനോ വരാതെ സ്വാഭാവികമായി 2 ഹറകത്ത് നീട്ടിവായിക്കുന്നത്.</p>
+      <div class="example">مُوسَىٰ – إِلَىٰ – إِنِّي – رَسُولُ</div>
+      <p class="note">ആയത്ത് 46. ഇതേ നിയമം മറ്റ് ആയത്തുകളിലും വരുന്ന സ്വാഭാവിക മദ്ദുകൾക്കും ബാധകമാണ്.</p>
+    </div>
+
+    <div class="rule">
+      <h3>4. മദ്ദ് ബദൽ</h3>
+      <p>ഹംസയ്ക്ക് ശേഷം മദ്ദ് അക്ഷരം വന്നാൽ 2 ഹറകത്ത് നീട്ടിവായിക്കുന്നു.</p>
+      <div class="example">ءَايَةٍ</div>
+      <p class="note">ആയത്ത് 48.</p>
+    </div>
+
+    <div class="rule">
+      <h3>5. മദ്ദ് ആരിള് ലിസ്സുകൂൻ</h3>
+      <p>ഒരു വാക്കിന്റെ അവസാനം നിർത്തുമ്പോൾ അവസാന അക്ഷരത്തിന് താൽക്കാലിക സുകൂൻ വരികയും അതിന് മുമ്പ് മദ്ദ് അക്ഷരം ഉണ്ടായിരിക്കുകയും ചെയ്താൽ 2, 4, അല്ലെങ്കിൽ 6 ഹറകത്ത് നീട്ടാം.</p>
+      <div class="example">ٱلْعَـٰلَمِينَ – يَضْحَكُونَ – يَرْجِعُونَ</div>
+      <p class="note">ആയത്ത് 46, 47, 48 എന്നിവയുടെ അവസാനം നിർത്തി വായിക്കുമ്പോൾ.</p>
+    </div>
+
+    <div class="rule">
+      <h3>6. ഇദ്ഗാം ശഫവി</h3>
+      <p>മീം സാകിനിന് ശേഷം മറ്റൊരു മീം വന്നാൽ ഗുന്നത്തോടെ ചേർത്ത് വായിക്കുന്നു.</p>
+      <div class="example">هُم مِّنْهَا</div>
+      <p class="note">ആയത്ത് 47. നُرِيهِم مِّنْ – ആയത്ത് 48.</p>
+    </div>
+
+    <div class="rule">
+      <h3>7. ഇഖ്ഫാ</h3>
+      <p>നൂൻ സാകിനിന് ശേഷം ഇഖ്ഫാ അക്ഷരങ്ങൾ വന്നാൽ നൂൻ ശബ്ദം മറച്ച് ഗുന്നത്തോടെ വായിക്കുന്നു.</p>
+      <div class="example">عِندَكَ</div>
+      <p class="note">ആയത്ത് 49. നൂൻ സാകിനിന് ശേഷം ദാൽ വന്നതിനാൽ ഇഖ്ഫാ ചെയ്യുന്നു.</p>
+    </div>
+
+    <div class="rule">
+      <h3>8. ഇഴ്ഹാർ ഹൽഖി</h3>
+      <p>നൂൻ സാകിനിന് ശേഷം തൊണ്ടയിൽനിന്ന് ഉച്ചരിക്കുന്ന അക്ഷരങ്ങൾ വന്നാൽ നൂൻ വ്യക്തമായി വായിക്കുന്നു.</p>
+      <div class="example">مِّنْ ءَايَةٍ – مِنْ أُخْتِهَا</div>
+      <p class="note">ആയത്ത് 48.</p>
+    </div>
+
+    <div class="rule">
+      <h3>9. ഗുന്നത്ത്</h3>
+      <p>ശദ്ദയുള്ള نّ , مّ എന്നിവ രണ്ട് ഹറകത്ത് ഗുന്നത്തോടെ വായിക്കണം.</p>
+      <div class="example">إِنِّي – هُم مِّنْهَا – إِنَّنَا</div>
+      <p class="note">ആയത്ത് 46, 47, 49.</p>
+    </div>
+
+    <div class="rule">
+      <h3>10. ഇദ്ഗാം ബിലാ ഗുന്ന</h3>
+      <p>തൻവീൻ അല്ലെങ്കിൽ നൂൻ സാകിനിന് ശേഷം ل അല്ലെങ്കിൽ ر വന്നാൽ ഗുന്നയില്ലാതെ ചേർത്ത് വായിക്കുന്നു.</p>
+      <div class="example">—</div>
+      <p class="note">ഈ ആയത്തുകളിൽ ഈ നിയമത്തിന് വ്യക്തമായ ഉദാഹരണം ഉൾപ്പെടുത്തിയിട്ടില്ല.</p>
+    </div>
+
+    <h2 style="color:#102b50;margin-top:25px">വഖ്ഫ് ചിഹ്നങ്ങൾ</h2>
+
+    <div class="rule">
+      <h3>ۖ – വഖ്ഫ് ജാഇസ്</h3>
+      <p>നിർത്താനും തുടർന്നുവായിക്കാനും അനുവാദമുള്ള സ്ഥലം. ഇവിടെ നിർത്തിയാലും അർത്ഥത്തിന് തടസ്സമില്ല.</p>
+      <div class="example">أُخْتِهَا ۖ وَأَخَذْنَـٰهُم</div>
+      <p class="note">ആയത്ത് 48.</p>
+    </div>
+
+    <div class="rule">
+      <h3>۞ – ആയത്ത് അവസാന ചിഹ്നം</h3>
+      <p>ആയത്തിന്റെ അവസാനം കാണിക്കുന്ന ചിഹ്നം. ആയത്തിന്റെ അവസാനം നിർത്തി ശ്വാസമെടുക്കാം.</p>
+      <p class="note">ഈ പേജിലെ 46, 47, 48, 49 ആയത്തുകളുടെ അവസാനം.</p>
+    </div>
+
+    <div class="rule">
+      <h3>നിർത്തുമ്പോൾ ശ്രദ്ധിക്കേണ്ടത്</h3>
+      <p>ആയത്തിന്റെ അവസാനം നിർത്തുമ്പോൾ അവസാന ഹറകത്ത് സാധാരണ സുകൂനായി വായിക്കുന്നു. അതനുസരിച്ച് മദ്ദ് ആരിള് ലിസ്സുകൂൻ ബാധകമാകുന്നിടത്ത് 2, 4, അല്ലെങ്കിൽ 6 ഹറകത്ത് നീട്ടാം.</p>
+    </div>
+  </section>
 </div>
 
-<div id="recitation">
-<div class="controls">
-<button onclick="stopAudio()">Stop</button>
-<button onclick="toggleFullscreen()">Fullscreen</button>
-</div>
-<main id="verses"></main>
-</div>
-
-<main id="tajweed">
-<h2>تجويد – തജ്‌വീദ് നിയമങ്ങൾ</h2>
-
-<div class="rule">
-<strong>1. ഗുന്ന (غنة)</strong><br>
-فَلَمَّا – ആയത്ത് 47<br>
-മീം ശദ്ദയുള്ളതിനാൽ ഗുന്ന.
-</div>
-
-<div class="rule">
-<strong>2. മദ്ദ് വാജിബ് മുത്തസിൽ (مد واجب متصل)</strong><br>
-جَاءَهُم – ആയത്ത് 47<br>
-മദ്ദ് അക്ഷരത്തിന് ശേഷം അതേ വാക്കിൽ ഹംസ വന്നതിനാൽ.
-</div>
-
-<div class="rule">
-<strong>3. ഇദ്ഹാർ ഹൽഖി (إظهار حلقي)</strong><br>
-مِنْهَا – ആയത്ത് 47<br>
-നൂൻ സാകിനയ്ക്ക് ശേഷം ه വന്നതിനാൽ.
-</div>
-
-<div class="rule">
-<strong>4. ഇദ്ഹാർ ഹൽഖി (إظهار حلقي)</strong><br>
-ءَايَةٍ إِلَّا – ആയത്ത് 48<br>
-തൻവീന് ശേഷം ء വന്നതിനാൽ.
-</div>
-
-<div class="rule">
-<strong>5. ഗുന്ന (غنة)</strong><br>
-إِنَّنَا – ആയത്ത് 49<br>
-നൂൻ ശദ്ദയുള്ളതിനാൽ ഗുന്ന.
-</div>
-</main>
-
-<footer>HIMAYATHUL ISLAM MADRASA - NADUVATHUR</footer>
-<audio id="audio"></audio>
+<footer>الْقُرْآنُ الْكَرِيمُ</footer>
 
 <script>
-const START=46, END=49, SURAH="043";
-
-const data=[
-[46,"وَلَقَدْ أَرْسَلْنَا مُوسَىٰ بِـَٔايَاتِنَآ إِلَىٰ فِرْعَوْنَ وَمَلَإِي۟هِۦ فَقَالَ إِنِّي رَسُولُ رَبِّ الْعَالَمِينَ"],
-[47,"فَلَمَّا جَاءَهُم بِـَٔايَاتِنَآ إِذَا هُم مِّنْهَا يَضْحَكُونَ"],
-[48,"وَمَا نُرِيهِم مِّنْ ءَايَةٍ إِلَّا هِيَ أَكْبَرُ مِنْ أُخْتِهَا ۖ وَأَخَذْنَاهُم بِالْعَذَابِ لَعَلَّهُمْ يَرْجِعُونَ"],
-[49,"وَقَالُوا يَا أَيُّهَ السَّاحِرُ ادْعُ لَنَا رَبَّكَ بِمَا عَهِدَ عِندَكَ إِنَّنَا لَمُهْتَدُونَ"]
+const verses = [
+[46,"وَلَقَدْ أَرْسَلْنَا مُوسَىٰ بِـَٔايَـٰتِنَآ إِلَىٰ فِرْعَوْنَ وَمَلَإِي۟هِۦ فَقَالَ إِنِّى رَسُولُ رَبِّ ٱلْعَـٰلَمِينَ"],
+[47,"فَلَمَّا جَآءَهُم بِـَٔايَـٰتِنَآ إِذَا هُم مِّنْهَا يَضْحَكُونَ"],
+[48,"وَمَا نُرِيهِم مِّنْ ءَايَةٍ إِلَّا هِىَ أَكْبَرُ مِنْ أُخْتِهَا ۖ وَأَخَذْنَـٰهُم بِٱلْعَذَابِ لَعَلَّهُمْ يَرْجِعُونَ"],
+[49,"وَقَالُوا۟ يَـٰٓأَيُّهَ ٱلسَّاحِرُ ٱدْعُ لَنَا رَبَّكَ بِمَا عَهِدَ عِندَكَ إِنَّنَا لَمُهْتَدُونَ"]
 ];
 
-const container=document.getElementById("verses");
+let audio = new Audio();
+let current = -1;
+let playing = false;
 
-data.forEach(([n,t])=>{
- const el=document.createElement("div");
- el.className="ayah";
- el.id="ayah"+n;
- el.innerHTML=`<div class="arabic">${t} <span class="number">${n}</span></div>`;
- el.onclick=()=>playAyah(n);
- container.appendChild(el);
+const list = document.getElementById("ayahList");
+verses.forEach(([num,text])=>{
+  const card=document.createElement("div");
+  card.className="ayah";
+  card.id="ayah"+num;
+  card.innerHTML=`<div class="ayah-number">${num}</div>
+    <div class="arabic">${text} ۞</div>`;
+  card.onclick=()=>playAyah(num);
+  list.appendChild(card);
 });
 
-const audio=document.getElementById("audio");
-let currentAyah=0;
-
-function playAyah(n){
- currentAyah=n;
- document.querySelectorAll(".ayah").forEach(e=>e.classList.remove("playing"));
- document.getElementById("ayah"+n).classList.add("playing");
- audio.src=`https://everyayah.com/data/Alafasy_128kbps/${SURAH}${String(n).padStart(3,"0")}.mp3`;
- audio.play();
+function playAyah(num){
+  if(current===num && playing){
+    audio.pause();
+    playing=false;
+    document.getElementById("status").textContent="പാരായണം നിർത്തിവെച്ചിരിക്കുന്നു.";
+    return;
+  }
+  if(current===num && !playing && audio.src){
+    audio.play();
+    playing=true;
+    document.getElementById("status").textContent="ആയത്ത് "+num+" പാരായണം ചെയ്യുന്നു.";
+    return;
+  }
+  current=num;
+  document.querySelectorAll(".ayah").forEach(x=>x.classList.remove("playing"));
+  document.getElementById("ayah"+num).classList.add("playing");
+  audio.src=`https://everyayah.com/data/Alafasy_128kbps/043${String(num).padStart(3,"0")}.mp3`;
+  audio.play().then(()=>{
+    playing=true;
+    document.getElementById("status").textContent="ആയത്ത് "+num+" പാരായണം ചെയ്യുന്നു.";
+  }).catch(()=>{
+    document.getElementById("status").textContent="ഓഡിയോ പ്ലേ ചെയ്യാൻ കഴിഞ്ഞില്ല. ഇന്റർനെറ്റ് പരിശോധിക്കുക.";
+  });
 }
-
-audio.addEventListener("ended",()=>{
- if(currentAyah<END) playAyah(currentAyah+1);
- else{
-  document.querySelectorAll(".ayah").forEach(e=>e.classList.remove("playing"));
-  currentAyah=0;
- }
-});
-
+audio.onended=()=>{
+  playing=false;
+  const next=current+1;
+  if(next<=49 && next>=46) playAyah(next);
+  else document.getElementById("status").textContent="പാരായണം പൂർത്തിയായി.";
+};
 function stopAudio(){
- audio.pause();
- audio.currentTime=0;
- document.querySelectorAll(".ayah").forEach(e=>e.classList.remove("playing"));
- currentAyah=0;
+  audio.pause();
+  audio.currentTime=0;
+  playing=false;
+  current=-1;
+  document.querySelectorAll(".ayah").forEach(x=>x.classList.remove("playing"));
+  document.getElementById("status").textContent="പാരായണം നിർത്തി.";
 }
-
 function showTab(tab){
- document.getElementById("recitation").style.display=tab==="rec"?"block":"none";
- document.getElementById("tajweed").style.display=tab==="taj"?"block":"none";
- document.getElementById("recTab").classList.toggle("active",tab==="rec");
- document.getElementById("tajTab").classList.toggle("active",tab==="taj");
+  document.getElementById("recitation").style.display=tab==="rec"?"block":"none";
+  document.getElementById("tajweed").style.display=tab==="taj"?"block":"none";
+  document.getElementById("recTab").classList.toggle("active",tab==="rec");
+  document.getElementById("tajTab").classList.toggle("active",tab==="taj");
 }
-
 function toggleFullscreen(){
- if(!document.fullscreenElement) document.documentElement.requestFullscreen();
- else document.exitFullscreen();
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
 }
 </script>
 </body>
